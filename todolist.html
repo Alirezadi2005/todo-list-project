@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Todo List</title>
+  <link rel="stylesheet" href="todolist.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+
+<body>
+  <div class="frame">
+    <div class="top-header">
+      <button onclick="toggleDarkMode()" class="dark-mode-button">Dark Mode</button>
+      <input class="search-input search-input-js" type="text" placeholder="Search Tasks" oninput="searchTasks()" title="search your task name">
+    </div>
+    <div class="box">
+      <div class="header">
+        <input class="task-input task-input-js" type="text" placeholder="Add your task" title="put your task name here">
+        <input class="date-input date-input-js" type="date" title="put your task date here">
+        <input type="time" class="time-input  time-input-js" title="put your task time here">
+        <button onclick="addTask()" class="add-button">Add Task</button>
+        <button onclick="removeAll()" class="remove-all-button">Remove All</button>
+      </div>
+      <div class="tasks-container tasks-container-js"></div>
+    </div>
+  </div>
+
+  <script src="todolist.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,280 @@
+:root {
+  --frame-bg: rgb(233, 228, 228);
+  --box-bg: rgb(255, 255, 255);
+  --task-bg: rgb(212, 234, 234);
+  --text-color: black;
+  --border-color: black;
+}
+
+body.dark {
+  --frame-bg: rgb(30, 30, 30);
+  --box-bg: rgb(45, 45, 45);
+  --task-bg: rgb(65, 75, 80);
+  --text-color: white;
+  --border-color: rgb(255, 255, 255);
+}
+
+body {
+  margin: 0px;
+  height: 100%;
+  font-family: Arial;
+  color: var(--text-color);
+}
+
+.frame {
+  height: 100vh;
+  padding: 30px;
+  background-color: var(--frame-bg);
+  box-sizing: border-box;
+}
+
+.top-header {
+  display: flex;
+  align-items: center;
+  column-gap: 10px;
+  margin-bottom: 15px;
+}
+
+.search-input {
+  flex: 1;
+  padding: 7px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background-color: var(--box-bg);
+  color: var(--text-color);
+  font-size: 18px;
+}
+
+.dark-mode-button {
+  padding: 12px;
+  font-size: 12px;
+  font-weight: bold;
+  background-color: black;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.dark-mode-button-active {
+  background-color: white;
+  color: black;
+}
+
+.box {
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--box-bg);
+  border-radius: 40px;
+  padding: 25px;
+}
+
+.header {
+  display: flex;
+  justify-content: center;
+  column-gap: 5px;
+  margin-bottom: 20px;
+  flex-shrink: 0;
+}
+
+.tasks-container {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.task-input {
+  padding: 7px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background-color: var(--box-bg);
+  color: var(--text-color);
+  font-size: 16px;
+  flex: 4;
+  width: 0;
+}
+
+.date-input {
+  padding: 7px;
+  padding-right: 8px;
+  padding-left: 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background-color: var(--box-bg);
+  color: var(--text-color);
+  flex: 1;
+  width: 0;
+  cursor: pointer;
+}
+
+.time-input {
+  padding: 7px;
+  padding-right: 8px;
+  padding-left: 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background-color: var(--box-bg);
+  color: var(--text-color);
+  flex: 1;
+  width: 0;
+  cursor: pointer;
+}
+
+.add-button {
+  background-color: rgb(40, 177, 40);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.remove-all-button {
+  background-color: rgb(199, 60, 67);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.task-container {
+  display: flex;
+  justify-content: space-between;
+  background-color: var(--task-bg);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  font-size: 16px;
+  align-items: center;
+}
+
+.task-text-container {
+  flex: 6;
+  display: flex;
+  justify-content: space-between;
+  font-size: 17px;
+}
+
+.task-button-container {
+  flex: 1;
+  display: flex;
+  justify-content: end;
+}
+
+.text-checkbox {
+  width: 18px;
+  margin-right: 15px;
+}
+
+.edit-button {
+  background-color: rgb(40, 177, 40);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 7px;
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+.remove-button {
+  background-color: rgb(199, 60, 67);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 7px;
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+.task-name {
+  flex: 4;
+  margin-right: 5px;
+}
+
+.task-date {
+  flex: 1;
+  margin-right: 5px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.task-time {
+  flex: 1;
+  margin-right: 5px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.task-container.done .task-name,
+.task-container.done .task-date,
+.task-container.done .task-time {
+  text-decoration: line-through;
+}
+
+.task-container.done {
+  opacity: 0.7;
+}
+
+.edit-button:disabled,
+.remove-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+@media (max-width: 950px) {
+  .frame {
+    padding: 15px;
+    height: 100dvh;
+  }
+
+  .box {
+    padding: 15px;
+    border-radius: 25px;
+  }
+
+  .header {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .task-input {
+    flex: 1 1 100%;
+  }
+
+  .date-input,
+  .time-input {
+    flex: 1 1 40%;
+  }
+
+  .add-button,
+  .remove-all-button {
+    flex: 1 1 40%;
+  }
+
+  .task-container {
+    flex-direction: column;
+    align-items: stretch;
+    row-gap: 10px;
+  }
+
+  .task-text-container {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  .task-name {
+    flex: 1 1 100%;
+    margin-bottom: 12px;
+  }
+
+  .task-button-container {
+    justify-content: flex-start;
+  }
+
+  .edit-button:first-child {
+    margin-left: 0;
+  }
+}
